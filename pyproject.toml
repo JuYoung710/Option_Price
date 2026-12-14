@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "option-pricer"
+version = "0.1.0"
+description = "European call and put prices by Black-Scholes, antithetic Monte Carlo, and Crank-Nicolson, checked against QuantLib."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "주영 조" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "QuantLib>=1.31",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# "." keeps `from tests.checks import ...` working from the project root.
+# "src" exposes the package without an editable install.
+pythonpath = [".", "src"]
